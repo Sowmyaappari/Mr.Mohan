@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For My Love ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top, #ff758c, #ff7eb3, #ffb199);
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .container {
+            margin-top: 120px;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 45px;
+            animation: fadeIn 3s ease-in-out;
+        }
+
+        p {
+            font-size: 22px;
+            max-width: 600px;
+            margin: auto;
+            line-height: 1.6;
+            animation: fadeIn 5s ease-in-out;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            background: white;
+            color: #ff4d6d;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ffe6eb;
+            transform: scale(1.05);
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .love-message {
+            display: none;
+            font-size: 24px;
+            margin-top: 30px;
+            animation: fadeIn 2s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Happy Valentine’s Day ❤️</h1>
+
+    <p>
+        From the moment you came into my life,  
+        everything feels softer, brighter, and more beautiful.  
+        You are my peace, my happiness, and my favorite person. 💕
+    </p>
+
+    <button onclick="revealLove()">Click for a Surprise 💌</button>
+
+    <div class="love-message" id="loveText">
+        I’m so lucky to have you.  
+        Every heartbeat whispers your name. ❤️
+    </div>
+</div>
+
+<script>
+function revealLove() {
+    document.getElementById("loveText").style.display = "block";
+}
+
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 400);
+</script>
+
+</body>
+</html>
